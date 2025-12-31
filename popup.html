@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConsentGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>🛡️ ConsentGuard</h1>
+      <p class="subtitle">Privacy Policy Analyzer</p>
+    </header>
+
+    <!-- Loading State -->
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Analyzing privacy policy...</p>
+    </div>
+
+    <!-- No Policy Page State -->
+    <div id="noPolicy" class="state-message" style="display: none;">
+      <p>📄 This doesn't appear to be a privacy policy page.</p>
+      <p class="hint">Navigate to a privacy policy or terms page to analyze it.</p>
+    </div>
+
+    <!-- Analysis Results -->
+    <div id="results" style="display: none;">
+      <!-- Risk Score Meter -->
+      <div class="risk-meter-section">
+        <h2>Risk Score</h2>
+        <div class="risk-meter">
+          <div class="meter-background">
+            <div id="meterFill" class="meter-fill"></div>
+            <div class="meter-text">
+              <span id="riskScore">0</span>
+              <span class="meter-label">/ 100</span>
+            </div>
+          </div>
+        </div>
+        <div class="risk-level">
+          <span id="riskLevel" class="risk-badge">LOW</span>
+          <span id="riskMessage" class="risk-message"></span>
+        </div>
+      </div>
+
+      <!-- Policy Change Alert -->
+      <div id="policyChangeAlert" class="alert alert-info" style="display: none;">
+        <strong>📝 Policy Updated:</strong> This policy has changed since your last visit.
+        <span id="previousScore"></span>
+      </div>
+
+      <!-- Detected Risks -->
+      <div class="risks-section">
+        <h2>⚠️ Detected Risks</h2>
+        <div id="risksList" class="risks-list">
+          <!-- Risks will be populated here -->
+        </div>
+      </div>
+
+      <!-- Positive Indicators -->
+      <div id="positiveSection" class="positive-section" style="display: none;">
+        <h2>✓ Positive Indicators</h2>
+        <div id="positiveList" class="positive-list">
+          <!-- Positive indicators will be populated here -->
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button id="highlightBtn" class="btn btn-primary">
+          🔍 Highlight Risks on Page
+        </button>
+        <button id="exportBtn" class="btn btn-secondary">
+          📥 Export Report
+        </button>
+        <button id="clearHighlightsBtn" class="btn btn-secondary">
+          🧹 Clear Highlights
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>🔒 All analysis is performed locally. No data is sent to servers.</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
